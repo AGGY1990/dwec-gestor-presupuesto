@@ -248,7 +248,7 @@ function nuevoGastoWebFormulario(){
 
     formulario.addEventListener("submit", enviarFormulario);
 
-    let manejadorCancelar = new cancelarFormulario();
+    let manejadorCancelar = new CancelarFormulario();
     manejadorCancelar.formulario = formulario;
     manejadorCancelar.boton = botonAnyadirGastoFormulario;
 
@@ -264,7 +264,7 @@ let botonAnyadirGastoFormulario = document.getElementById("anyadirgasto-formular
 botonAnyadirGastoFormulario.addEventListener("click", nuevoGastoWebFormulario);
 
 
-function cancelarFormulario(){
+function CancelarFormulario(){
     this.handleEvent = function(event){
         this.formulario.remove();            
         this.boton.removeAttribute("disabled");
@@ -297,7 +297,7 @@ function EditarHandleFormulario(){
 
         let botonCancelar = formulario.querySelector("button.cancelar");        
 
-        let manejadorCancelar = new cancelarFormulario();
+        let manejadorCancelar = new CancelarFormulario();
         manejadorCancelar.formulario = formulario;
         manejadorCancelar.boton = botonEditarFormulario;             
 
@@ -325,7 +325,6 @@ function EditarGastoFormularioHandle(){
     }
 
 }
-
         
 
 export{
