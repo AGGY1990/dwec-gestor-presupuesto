@@ -325,6 +325,43 @@ function EditarGastoFormularioHandle(){
     }
 
 }
+
+let formularioFiltrado = document.getElementById("formulario-filtrado");
+
+function filtrarGastosWeb(event){          
+    event.preventDefault();
+    let descripcion = formularioFiltrado.elements["formulario-filtrado-descripcion"].value;
+    let valorMinimo = formularioFiltrado.elements["formulario-filtrado-valor-minimo"].value || undefined;
+    let valorMaximo = formularioFiltrado.elements["formulario-filtrado-valor-maximo"].value || undefined;
+    let fechaInicial = formularioFiltrado.elements["formulario-filtrado-fecha-desde"].value;
+    let fechaFinal = formularioFiltrado.elements["formulario-filtrado-fecha-hasta"].value;
+    let etiquetas = formularioFiltrado.elements["formulario-filtrado-etiquetas-tiene"].value;
+
+    let etiquetasArray;
+    if(etiquetas !== "")
+        etiquetasArray = gestion.transformarListadoEtiquetas(etiquetas);
+
+    let filtro = {
+        descripcionContiene : descripcion,
+        valorMinimo : valorMinimo,
+        valorMaximo : valorMaximo,
+        fechaDesde : fechaInicial,
+        fechaHasta : fechaFinal,
+        etiquetasTiene : etiquetasArray
+    };
+
+    let gastoFiltrado = gestion.filtrarGastos(filtro);
+   
+    let listadoGastos = document.getElementById("listado-gastos-completo");
+    listadoGastos.innerHTML = "";
+
+    for(let gasto of gastoFiltrado){
+    mostrarGastoWeb("listado-gastos-completo", gasto);
+    }
+     
+}
+
+formularioFiltrado.addEventListener("submit", filtrarGastosWeb);
         
 
 export{
