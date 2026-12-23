@@ -362,6 +362,34 @@ function filtrarGastosWeb(event){
 }
 
 formularioFiltrado.addEventListener("submit", filtrarGastosWeb);
+
+let botonGuardarGastos = document.getElementById("guardar-gastos");
+let botonCargarGastos = document.getElementById("cargar-gastos");
+
+function guardarGastosWeb(){
+    let gastosJSON = JSON.stringify(gestion.listarGastos());
+    localStorage.setItem("GestorGastosDWEC", gastosJSON);
+}
+
+botonGuardarGastos.addEventListener("click", guardarGastosWeb);
+
+function cargarGastosWeb(){
+    let gastosCargados = localStorage.getItem("GestorGastosDWEC");
+
+    if(gastosCargados !== null){
+        let gastosRecuperados = JSON.parse(gastosCargados);
+        gestion.cargarGastos(gastosRecuperados);
+        repintar();
+    }
+
+    else{
+        gestion.cargarGastos([]);
+        repintar();
+    }
+    
+}
+
+botonCargarGastos.addEventListener("click", cargarGastosWeb);
         
 
 export{
