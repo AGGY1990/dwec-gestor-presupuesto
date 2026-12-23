@@ -378,15 +378,14 @@ function cargarGastosWeb(){
 
     if(gastosCargados !== null){
         let gastosRecuperados = JSON.parse(gastosCargados);
-        gestion.cargarGastos(gastosRecuperados);
-        repintar();
+        gestion.cargarGastos(gastosRecuperados);        
     }
 
     else{
-        gestion.cargarGastos([]);
-        repintar();
+        gestion.cargarGastos([]);        
     }
-    
+
+    repintar();    
 }
 
 botonCargarGastos.addEventListener("click", cargarGastosWeb);
