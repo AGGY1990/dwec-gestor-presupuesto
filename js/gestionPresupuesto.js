@@ -279,6 +279,17 @@ function transformarListadoEtiquetas(filtroEtiqueta){
     return filtroEtiqueta.match(/[^.,:;\s]+/g) || [];
 }
 
+function cargarGastos(gastosAlmacenamiento) {   
+    gastos = [];
+    
+    for (let g of gastosAlmacenamiento) {
+        
+        let gastoRehidratado = new CrearGasto();       
+        Object.assign(gastoRehidratado, g);       
+        gastos.push(gastoRehidratado)
+    }
+}
+
 
 
 // NO MODIFICAR A PARTIR DE AQUÍ: exportación de funciones y objetos creados para poder ejecutar los tests.
@@ -295,5 +306,6 @@ export   {
     calcularBalance,
     filtrarGastos,
     agruparGastos,    
-    transformarListadoEtiquetas
+    transformarListadoEtiquetas,
+    cargarGastos
 }
